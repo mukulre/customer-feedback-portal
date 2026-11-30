@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b3f" />
+  <title>ITTechGenie | Customer Feedback</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ITTechGenie home">
+        <span class="brand-mark">IT</span>
+        <span><strong>ITTechGenie</strong><small>Customer Experience</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-dot"></span>
+        <span>Feedback Management</span>
+      </div>
+    </header>
+ 
+    <main class="main-content">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">CUSTOMER VOICE</p>
+          <h1>Feedback that moves<br class="desktop-break" /> us forward.</h1>
+          <p class="hero-copy">Share your experience. Help us make every ITTechGenie service better.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card"><span>✦</span><b>YOUR<br />VOICE</b><small>MATTERS</small></div>
+          <span class="art-spark spark-one">✦</span>
+          <span class="art-spark spark-two">✧</span>
+        </div>
+      </section>
+ 
+      <section class="stats-grid" aria-label="Feedback summary">
+        <article class="stat-card">
+          <div class="stat-icon total-icon">▤</div>
+          <div><p>Total feedback</p><strong id="totalCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon new-icon">✦</div>
+          <div><p>New</p><strong id="newCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon review-icon">◷</div>
+          <div><p>Under review</p><strong id="reviewCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon closed-icon">✓</div>
+          <div><p>Closed</p><strong id="closedCount">0</strong></div>
+        </article>
+        <article class="stat-card rating-card">
+          <div class="stat-icon rating-icon">★</div>
+          <div><p>Average rating</p><strong><span id="averageRating">—</span><small class="out-of"> / 5</small></strong></div>
+        </article>
+      </section>
+ 
+      <section class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">WE'RE LISTENING</p>
+              <h2>Share feedback</h2>
+            </div>
+            <span class="heading-icon">✎</span>
+          </div>
+          <p class="panel-description">Tell us what went well or what we can improve.</p>
+ 
+          <form id="feedbackForm" novalidate>
+            <div class="field">
+              <label for="customerName">Customer name <span>*</span></label>
+              <input id="customerName" name="customerName" type="text" placeholder="Enter your full name" autocomplete="name" required />
+              <small class="field-error" id="customerNameError"></small>
+            </div>
+ 
+            <div class="field">
+              <label for="serviceName">Service name <span>*</span></label>
+              <input id="serviceName" name="serviceName" type="text" placeholder="e.g. Cloud Support, Web Development" required />
+              <small class="field-error" id="serviceNameError"></small>
+            </div>
+ 
+            <div class="field">
+              <label>Rating <span>*</span></label>
+              <div class="rating-picker" role="radiogroup" aria-label="Rating from 1 to 5">
+                <input type="radio" id="rating1" name="rating" value="1" />
+                <label for="rating1" title="1 star">★</label>
+                <input type="radio" id="rating2" name="rating" value="2" />
+                <label for="rating2" title="2 stars">★</label>
+                <input type="radio" id="rating3" name="rating" value="3" />
+                <label for="rating3" title="3 stars">★</label>
+                <input type="radio" id="rating4" name="rating" value="4" />
+                <label for="rating4" title="4 stars">★</label>
+                <input type="radio" id="rating5" name="rating" value="5" />
+                <label for="rating5" title="5 stars">★</label>
+                <span id="ratingHint">Choose a rating</span>
+              </div>
+              <small class="field-error" id="ratingError"></small>
+            </div>
+ 
+            <div class="field">
+              <label for="category">Feedback category <span>*</span></label>
+              <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option>Appreciation</option>
+                <option>Suggestion</option>
+                <option>Complaint</option>
+                <option>General Feedback</option>
+              </select>
+              <small class="field-error" id="categoryError"></small>
+            </div>
+ 
+            <div class="field">
+              <label for="comments">Comments <span>*</span></label>
+              <textarea id="comments" name="comments" rows="4" placeholder="Share your thoughts here..." required></textarea>
+              <small class="field-error" id="commentsError"></small>
+            </div>
+ 
+            <button class="primary-button" type="submit">Submit feedback <span>→</span></button>
+            <p class="privacy-note"><span>▣</span> Your feedback is saved on this device for this demo.</p>
+          </form>
+          <div id="successMessage" class="success-message" role="status" hidden></div>
+        </section>
+ 
+        <section class="panel dashboard-panel">
+          <div class="panel-heading dashboard-heading">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h2>Feedback dashboard</h2>
+            </div>
+            <span class="records-pill"><span id="recordCount">0</span> records</span>
+          </div>
+          <div class="filters">
+            <div class="filter-field">
+              <label for="filterRating">Rating</label>
+              <select id="filterRating">
+                <option value="">All ratings</option>
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 star</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterCategory">Category</label>
+              <select id="filterCategory">
+                <option value="">All categories</option>
+                <option>Appreciation</option>
+                <option>Suggestion</option>
+                <option>Complaint</option>
+                <option>General Feedback</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterStatus">Status</label>
+              <select id="filterStatus">
+                <option value="">All statuses</option>
+                <option>New</option>
+                <option>Under Review</option>
+                <option>Closed</option>
+              </select>
+            </div>
+            <button type="button" id="resetFilters" class="reset-button">Reset</button>
+          </div>
+ 
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Customer / Service</th>
+                  <th>Rating</th>
+                  <th>Category</th>
+                  <th>Comments</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTableBody">
+                <tr class="empty-row"><td colspan="6">No feedback yet. Be the first to share!</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="tableMessage">Showing 0 feedback entries</span>
+            <button type="button" id="clearData" class="clear-button">Clear demo data</button>
+          </div>
+        </section>
+      </section>
+ 
+      <footer>© 2026 ITTechGenie <span>•</span> Customer Feedback Portal <span>•</span> Demo project</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
