@@ -1,0 +1,33 @@
+name: CI-CD Pipeline
+ 
+on:
+  push:
+  pull_request:
+ 
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+ 
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+      - name: Deploy to Azure VM
+        run: |
+          rsync -avz --delete --rsync-path="sudo rsync" \
+            -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
+            --exclude .git --exclude .github --exclude node_modules --exclude tests \
+            ./ ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}:/var/www/html/
