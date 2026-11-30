@@ -1,0 +1,5 @@
+{
+  "name": "customer-feedback-portal",
+  "version": "1.0.0",
+  "scripts": { "test": "node tests/test.js" }
+}
