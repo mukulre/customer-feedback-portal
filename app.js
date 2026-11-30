@@ -564,3 +564,7 @@ window.feedbackHelpers = {
   filterFeedback,
   calculateAverage
 };
+if (typeof module !== "undefined") {
+  module.exports = { validateFeedback, generateId, filterFeedback, calculateAverage };
+}
+ 
