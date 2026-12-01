@@ -219,6 +219,7 @@ function updateSummary() {
 
   document.getElementById("averageRating").textContent =
     feedbackList.length ? average.toFixed(1) : "—";
+     updateInsights();
 }
 
 // 10. Get selected filter values
@@ -553,18 +554,69 @@ document.getElementById(
 
   successMessage.hidden = true;
 });
-
+function getRatingDistribution(items) {
+  const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  items.forEach(function (item) {
+    const r = Number(item.rating);
+    if (counts[r] !== undefined) counts[r]++;
+  });
+  return counts;
+}
+ 
+function calculateSatisfactionRate(items) {
+  if (items.length === 0) return 0;
+  const satisfied = items.filter(item => Number(item.rating) >= 4).length;
+  return Math.round((satisfied / items.length) * 100);
+}
+ 
+function renderBars(containerId, rows, total) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = "";
+  rows.forEach(function (row) {
+    const percent = total ? Math.round((row.count / total) * 100) : 0;
+    const wrapper = document.createElement("div");
+    wrapper.className = "bar-row";
+    const label = document.createElement("span");
+    label.textContent = row.label;
+    const track = document.createElement("div");
+    track.className = "bar-track";
+    const fill = document.createElement("div");
+    fill.className = "bar-fill";
+    fill.style.width = percent + "%";
+    track.appendChild(fill);
+    const value = document.createElement("span");
+    value.className = "bar-value";
+    value.textContent = row.count;
+    wrapper.append(label, track, value);
+    container.appendChild(wrapper);
+  });
+}
+ 
+function updateInsights() {
+  const total = feedbackList.length;
+  const rate = document.getElementById("satisfactionRate");
+  if (rate) rate.textContent = total ? calculateSatisfactionRate(feedbackList) + "%" : "—";
+  const open = document.getElementById("unresolvedCount");
+  if (open) open.textContent = feedbackList.filter(i => i.status !== "Closed").length;
+  const dist = getRatingDistribution(feedbackList);
+  renderBars("ratingBars", [5, 4, 3, 2, 1].map(s => ({ label: s + " ★", count: dist[s] })), total);
+  const cats = ["Appreciation", "Suggestion", "Complaint", "General Feedback"];
+  renderBars("categoryBars", cats.map(c => ({ label: c, count: feedbackList.filter(i => i.category === c).length })), total);
+}
 // Start the application
 renderApp();
 
 // Expose required functions for testing in browser console
 window.feedbackHelpers = {
-  validateFeedback,
+   validateFeedback,
   generateId,
   filterFeedback,
-  calculateAverage
+  calculateAverage,
+  getRatingDistribution,
+  calculateSatisfactionRate
 };
 if (typeof module !== "undefined") {
-  module.exports = { validateFeedback, generateId, filterFeedback, calculateAverage };
+  module.exports = { validateFeedback, generateId, filterFeedback, calculateAverage, getRatingDistribution, calculateSatisfactionRate };
 }
  

@@ -58,7 +58,24 @@
           <div><p>Average rating</p><strong><span id="averageRating">—</span><small class="out-of"> / 5</small></strong></div>
         </article>
       </section>
- 
+   <section class="insights-grid" aria-label="Satisfaction insights">
+        <article class="panel insight-panel">
+          <p class="eyebrow">SATISFACTION</p>
+          <h2>Customer satisfaction</h2>
+          <div class="score-row"><strong id="satisfactionRate">—</strong><span>of customers rated 4–5 stars</span></div>
+          <div class="score-row small"><strong id="unresolvedCount">0</strong><span>feedback items still open</span></div>
+        </article>
+        <article class="panel insight-panel">
+          <p class="eyebrow">RATINGS</p>
+          <h2>Rating breakdown</h2>
+          <div id="ratingBars" class="bar-list"></div>
+        </article>
+        <article class="panel insight-panel">
+          <p class="eyebrow">CATEGORIES</p>
+          <h2>Feedback by category</h2>
+          <div id="categoryBars" class="bar-list"></div>
+        </article>
+      </section>
       <section class="content-grid">
         <section class="panel form-panel">
           <div class="panel-heading">
@@ -191,7 +208,7 @@
         </section>
       </section>
  
-      <footer>© 2026 ITTechGenie <span>•</span> Customer Feedback Portal <span>•</span> Demo project</footer>
+      <footer>© 2026 ITTechGenie <span>•</span> Customer Feedback Portal <span>•</span> Demo project <span>•</span> <b id="appVersion">v1.1</b></footer>
     </main>
   </div>
   <script src="app.js"></script>
